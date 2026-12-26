@@ -1,387 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171127">
+  <meta name="description" content="Mohinur English — ingliz tili kurslari va rasmiy havolalar.">
   <title>MOHINUR ENGLISH — 3D Link-in-Bio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-dark: #1d120f;
-      --bg-mid: #2b1b17;
-      --cream: #faf6f0;
-      --gold: #c59b5f;
-      --gold-soft: #e2c799;
-      --text-muted: #dfd3c3;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      color: var(--cream);
-      background: radial-gradient(circle at top, #3a241d 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
-      overflow-x: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 36px 18px;
-    }
-
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 540px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .header {
-      text-align: center;
-      padding: 24px 20px;
-      border-radius: 24px;
-      background: rgba(43, 27, 23, 0.72);
-      border: 1px solid rgba(197, 155, 95, 0.35);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-      border: 1px solid rgba(197, 155, 95, 0.45);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.1rem, 6vw, 2.9rem);
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-      color: var(--cream);
-    }
-
-    .subtitle {
-      margin-top: 8px;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      perspective: 1100px;
-    }
-
-    .card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      text-decoration: none;
-      color: var(--cream);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(14px);
-      transform-style: preserve-3d;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      cursor: pointer;
-      background: rgba(38, 23, 19, 0.85);
-    }
-
-    .card--tg-channel {
-      background: linear-gradient(135deg, rgba(24, 92, 148, 0.55), rgba(35, 24, 21, 0.9));
-      border-color: rgba(74, 174, 240, 0.45);
-    }
-
-    .card--instagram {
-      background: linear-gradient(135deg, rgba(168, 43, 114, 0.52), rgba(225, 113, 56, 0.35), rgba(35, 24, 21, 0.9));
-      border-color: rgba(242, 125, 114, 0.45);
-    }
-
-    .card--tg-admin {
-      background: linear-gradient(135deg, rgba(16, 118, 92, 0.55), rgba(35, 24, 21, 0.9));
-      border-color: rgba(68, 214, 168, 0.45);
-    }
-
-    .card--info {
-      background: linear-gradient(135deg, rgba(166, 118, 46, 0.52), rgba(35, 24, 21, 0.92));
-      border-color: rgba(226, 199, 153, 0.55);
-    }
-
-    .card:hover {
-      box-shadow: 0 24px 45px rgba(0, 0, 0, 0.45);
-      border-color: var(--gold-soft);
-    }
-
-    .card-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transform: translateZ(18px);
-    }
-
-    .icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #fff;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-    }
-
-    .icon--tg { background: linear-gradient(135deg, #37aee2, #1e78c8); }
-    .icon--ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
-    .icon--admin { background: linear-gradient(135deg, #10b981, #047857); }
-    .icon--info { background: linear-gradient(135deg, #e2c799, #b5843d); color: #241510; }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .card-sub {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .arrow {
-      font-size: 1.2rem;
-      color: var(--gold-soft);
-      transform: translateZ(18px);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(12, 7, 5, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      background: #241612;
-      border: 1px solid rgba(197, 155, 95, 0.45);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .modal-head h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.7rem;
-      color: var(--gold-soft);
-    }
-
-    .close-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: var(--cream);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .course-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .course-item {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(250, 246, 240, 0.06);
-      border: 1px solid rgba(197, 155, 95, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .course-name {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .course-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .course-price {
-      font-weight: 700;
-      color: var(--gold-soft);
-      white-space: nowrap;
-      font-size: 0.95rem;
-    }
-
-    .cta-btn {
-      display: block;
-      text-align: center;
-      padding: 14px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      color: #21130f;
-      background: linear-gradient(135deg, #e7cf9f, #c59b5f);
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: rgba(223, 211, 195, 0.7);
-    }
-  </style>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
-  <canvas id="bg-canvas"></canvas>
-
-  <main class="container">
-    <header class="header">
-      <div class="badge">3D Boutique Academy</div>
-      <h1>MOHINUR ENGLISH</h1>
-      <p class="subtitle">Ingliz tili kurslari va rasmiy sahifalar</p>
-    </header>
-
-    <section class="cards" aria-label="Asosiy havolalar">
-      <a class="card card--tg-channel" id="link-tg-channel" href="https://t.me/mohinur_zafarjonovna_academy" target="_blank" rel="noopener noreferrer">
-        <div class="card-left">
-          <div class="icon-box icon--tg">TG</div>
-          <div>
-            <div class="card-title">Telegram Kanal</div>
-            <div class="card-sub">@mohinur_zafarjonovna_academy</div>
-          </div>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
-
-      <a class="card card--instagram" id="link-instagram" href="https://www.instagram.com/mohinur_zafarjonovna?hvrq=MnBheXV6ZGF0ZDE4" target="_blank" rel="noopener noreferrer">
-        <div class="card-left">
-          <div class="icon-box icon--ig">IG</div>
-          <div>
-            <div class="card-title">Instagram</div>
-            <div class="card-sub">@mohinur_zafarjonovna</div>
-          </div>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
-
-      <a class="card card--tg-admin" id="link-tg-admin" href="https://t.me/MOKHINUR_ZAFARJONOVNA1" target="_blank" rel="noopener noreferrer">
-        <div class="card-left">
-          <div class="icon-box icon--admin">AD</div>
-          <div>
-            <div class="card-title">Telegram Admin</div>
-            <div class="card-sub">@MOKHINUR_ZAFARJONOVNA1</div>
-          </div>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
-
-      <button type="button" class="card card--info" id="open-info-modal">
-        <div class="card-left">
-          <div class="icon-box icon--info">i</div>
-          <div style="text-align:left;">
-            <div class="card-title">Kurs uchun ma'lumot</div>
-            <div class="card-sub">Beginner • General English • Multilevel</div>
-          </div>
-        </div>
-        <span class="arrow">→</span>
-      </button>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <main class="page">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-image-shell" id="heroImageShell" aria-hidden="true">
+        <div class="hero-orb"></div>
+        <img id="heroImage" alt="" hidden>
+      </div>
+      <span class="brand-badge" id="brand"></span>
+      <h1 id="headline"></h1>
+      <p class="subtitle" id="subtitle"></p>
+      <div class="hero-shine" aria-hidden="true"></div>
     </section>
 
-    <footer class="footer">© 2026 MOHINUR ENGLISH</footer>
+    <section class="cards" id="cards" aria-label="Asosiy havolalar"></section>
+    <footer class="footer" id="footer"></footer>
   </main>
 
-  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="modal-title">Kurslar va narxlar</h2>
-        <button type="button" class="close-btn" id="close-info-modal" aria-label="Yopish">✕</button>
-      </div>
-      <div class="course-list">
-        <div class="course-item">
-          <div>
-            <div class="course-name">1. Beginner</div>
-            <div class="course-desc">Noldan boshlovchilar uchun</div>
-          </div>
-          <div class="course-price">299 000 so'm</div>
-        </div>
-        <div class="course-item">
-          <div>
-            <div class="course-name">2. General English</div>
-            <div class="course-desc">Umumiy ingliz tili va muloqot</div>
-          </div>
-          <div class="course-price">299 000 so'm</div>
-        </div>
-        <div class="course-item">
-          <div>
-            <div class="course-name">3. Multilevel</div>
-            <div class="course-desc">CEFR imtihoniga tayyorgarlik</div>
-          </div>
-          <div class="course-price">399 000 so'm</div>
-        </div>
-      </div>
-      <a class="cta-btn" id="modal-register-link" href="https://t.me/MOKHINUR_ZAFARJONOVNA1" target="_blank" rel="noopener noreferrer">
-        Adminga yozib ro'yxatdan o'tish
-      </a>
-    </div>
-  </div>
+  <button class="admin-trigger" id="openAdmin" type="button" title="Admin paneli" aria-label="Admin panelini ochish">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 8.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3.1 1.3v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3.1-1.3l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-1.3-3.1h-.2a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 1.3-3.1l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3.1-1.3v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3.1 1.3l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 1.3 3.1h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-1.3 3.1Z"/></svg>
+  </button>
 
-  <script src="app.js"></script>
+  <dialog class="dialog login-dialog" id="loginDialog" aria-labelledby="loginTitle">
+    <form class="dialog-body" id="loginForm">
+      <div class="dialog-head"><div><h2 id="loginTitle">Admin paneliga kirish</h2><p>Saytni boshqarish uchun login qiling.</p></div><button class="close-button" type="button" data-close="loginDialog" aria-label="Yopish">×</button></div>
+      <label class="field"><span>Login</span><input name="username" autocomplete="username" value="Mohinur" required></label>
+      <label class="field"><span>Parol</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="actions"><span class="status" id="loginStatus" role="status"></span><button class="button primary" type="submit">Kirish</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog course-dialog" id="courseDialog" aria-labelledby="courseTitle">
+    <div class="dialog-body">
+      <div class="dialog-head"><div><h2 id="courseTitle"></h2></div><button class="close-button" type="button" data-close="courseDialog" aria-label="Yopish">×</button></div>
+      <div class="course-list" id="courseList"></div>
+      <a class="course-cta" id="courseCta" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </dialog>
+
+  <dialog class="dialog admin-dialog" id="adminDialog" aria-labelledby="adminTitle">
+    <div class="admin-shell">
+      <div class="dialog-head admin-head"><div><h2 id="adminTitle">Sayt boshqaruvi</h2><p>Matn, havola, rasm, kurs va ranglarni tahrirlang.</p></div><button class="close-button" type="button" data-close="adminDialog" aria-label="Yopish">×</button></div>
+      <form id="settingsForm" class="admin-form">
+        <div id="adminFields"></div>
+        <div class="actions sticky-actions"><span class="status" id="saveStatus" role="status"></span><div class="button-row"><button class="button" id="logoutButton" type="button">Chiqish</button><button class="button primary" type="submit">Saqlash</button></div></div>
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>

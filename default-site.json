@@ -1,0 +1,57 @@
+{
+  "brand": "MOHINUR ZAFARJONOVNA",
+  "headline": "MOHINUR ENGLISH",
+  "subtitle": "Ingliz tili kurslari va rasmiy sahifalar",
+  "footer": "© 2026 MOHINUR ENGLISH",
+  "heroImage": "",
+  "heroImageAlt": "Mohinur Zafarjonovna",
+  "links": [
+    {
+      "id": "telegram-channel",
+      "enabled": true,
+      "icon": "telegram",
+      "title": "Telegram Kanal",
+      "handle": "@mohinur_zafarjonovna_academy",
+      "url": "https://t.me/mohinur_zafarjonovna_academy",
+      "color": "#31a9e0"
+    },
+    {
+      "id": "instagram",
+      "enabled": true,
+      "icon": "instagram",
+      "title": "Instagram",
+      "handle": "@mohinur_zafarjonovna",
+      "url": "https://www.instagram.com/mohinur_zafarjonovna?hvrq=MnBheXV6ZGF0ZDE4",
+      "color": "#d44791"
+    },
+    {
+      "id": "telegram-admin",
+      "enabled": true,
+      "icon": "telegram",
+      "title": "Telegram Admin",
+      "handle": "@MOKHINUR_ZAFARJONOVNA1",
+      "url": "https://t.me/MOKHINUR_ZAFARJONOVNA1",
+      "color": "#17a77d"
+    }
+  ],
+  "course": {
+    "cardTitle": "Kurs uchun ma'lumot",
+    "cardSubtitle": "Beginner • General English • Multilevel",
+    "modalTitle": "Kurslar va narxlar",
+    "ctaLabel": "Adminga yozib ro'yxatdan o'tish",
+    "ctaUrl": "https://t.me/MOKHINUR_ZAFARJONOVNA1",
+    "items": [
+      { "name": "Beginner", "description": "Noldan boshlovchilar uchun", "price": "299 000 so'm" },
+      { "name": "General English", "description": "Umumiy ingliz tili va muloqot", "price": "299 000 so'm" },
+      { "name": "Multilevel", "description": "CEFR imtihoniga tayyorgarlik", "price": "399 000 so'm" }
+    ]
+  },
+  "theme": {
+    "accent": "#dd5a9a",
+    "accentAlt": "#8b5cf6",
+    "background": "#171127",
+    "surface": "#261c3e",
+    "text": "#fff7fd",
+    "muted": "#d0bddb"
+  }
+}

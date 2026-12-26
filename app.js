@@ -508,3 +508,126 @@ fetch('/default-site.json', { cache: 'no-store' })
   .then(response => { if (!response.ok) throw new Error('Default config missing'); return response.json(); })
   .then(defaultSite => api('/api/site').then(result => render(result.site)).catch(() => render(defaultSite)))
   .catch(() => { $('#headline').textContent = 'MOHINUR ENGLISH'; });
+
+
+// Xotiralar public sahifada ko‘rsatiladi.
+function createMemoryCard(memory) {
+  const card = document.createElement('article');
+  card.className = 'memory-card';
+  const media = document.createElement('div');
+  media.className = memory.image ? 'memory-media' : 'memory-media memory-media-empty';
+  if (memory.image) {
+    const image = document.createElement('img');
+    image.src = safeUrl(memory.image);
+    image.alt = memory.imageAlt || memory.title;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    media.append(image);
+  } else {
+    media.setAttribute('aria-hidden', 'true');
+    media.textContent = '✦';
+  }
+  const copy = document.createElement('div');
+  copy.className = 'memory-copy';
+  const title = document.createElement('h3');
+  title.className = 'memory-title';
+  title.textContent = memory.title;
+  const body = document.createElement('p');
+  body.className = 'memory-text';
+  body.textContent = memory.body;
+  copy.append(title, body);
+  card.append(media, copy);
+  addTilt(card);
+  return card;
+}
+
+const renderWithMemories = render;
+render = function(data) {
+  renderWithMemories(data);
+  const memories = Array.isArray(data.memories) ? data.memories : [];
+  const grid = $('#memoryGrid');
+  if (memories.length) grid.replaceChildren(...memories.map(createMemoryCard));
+  else {
+    const empty = document.createElement('p');
+    empty.className = 'memory-empty';
+    empty.textContent = 'Qadrli lahzalar shu yerda saqlanadi.';
+    grid.replaceChildren(empty);
+  }
+};
+
+async function uploadMemoryImage(file, memory, preview) {
+  if (!file) return;
+  const status = $('#saveStatus');
+  status.className = 'status';
+  status.textContent = 'Xotira rasmi yuklanmoqda…';
+  try {
+    const dataUrl = await imageAsDataUrl(file);
+    const result = await api('/api/image', { method: 'POST', body: JSON.stringify({ dataUrl }) });
+    memory.image = result.url;
+    if (!memory.imageAlt) memory.imageAlt = memory.title;
+    preview.src = result.url;
+    preview.alt = memory.imageAlt;
+    preview.classList.remove('empty');
+    status.className = 'status ok';
+    status.textContent = 'Rasm yuklandi. Saqlashni bosing.';
+  } catch (error) {
+    status.className = 'status error';
+    status.textContent = error.message;
+  }
+}
+
+const refreshEditorWithMemories = refreshEditor;
+refreshEditor = function() {
+  refreshEditorWithMemories();
+  if (!Array.isArray(draft.memories)) draft.memories = [];
+  const root = $('#adminFields');
+  const section = makeSection(root, 'Xotiralar va rasmlar');
+  draft.memories.forEach((memory, index) => {
+    const editor = document.createElement('div');
+    editor.className = 'editor-card';
+    const top = document.createElement('div');
+    top.className = 'editor-top';
+    const name = document.createElement('strong');
+    name.textContent = memory.title || 'Xotira ' + (index + 1);
+    top.append(name, smallButton('O‘chirish', () => { draft.memories.splice(index, 1); refreshEditor(); }, true));
+    editor.append(top);
+    const grid = makeGrid(editor);
+    grid.append(
+      makeField('Sarlavha', 'memories.' + index + '.title', memory.title, { maxlength: 100 }),
+      makeField('Rasm uchun alt matn', 'memories.' + index + '.imageAlt', memory.imageAlt || '', { maxlength: 120 }),
+      makeField('Esdalik matni', 'memories.' + index + '.body', memory.body, { multiline: true, full: true, maxlength: 700 })
+    );
+    const imageTools = document.createElement('div');
+    imageTools.className = 'image-tools memory-image-tools';
+    const preview = document.createElement('img');
+    preview.className = memory.image ? 'image-preview' : 'image-preview empty';
+    preview.alt = memory.imageAlt || memory.title || '';
+    if (memory.image) preview.src = safeUrl(memory.image);
+    else preview.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Ctext x=%2250%25%22 y=%2257%25%22 text-anchor=%22middle%22 font-size=%2232%22 fill=%22white%22%3E%2B%3C/text%3E%3C/svg%3E';
+    const uploadWrap = document.createElement('label');
+    uploadWrap.className = 'field';
+    const uploadCaption = document.createElement('span');
+    uploadCaption.textContent = 'Xotiraga rasm qo‘shish (JPG, PNG yoki WebP)';
+    const upload = document.createElement('input');
+    upload.type = 'file';
+    upload.accept = 'image/jpeg,image/png,image/webp';
+    upload.addEventListener('change', () => uploadMemoryImage(upload.files?.[0], memory, preview));
+    uploadWrap.append(uploadCaption, upload);
+    imageTools.append(preview, uploadWrap);
+    editor.append(imageTools);
+    if (memory.image) {
+      const removeRow = document.createElement('div');
+      removeRow.className = 'add-row';
+      removeRow.append(smallButton('Rasmni olib tashlash', () => { memory.image = ''; refreshEditor(); }, true));
+      editor.append(removeRow);
+    }
+    section.append(editor);
+  });
+  const addRow = document.createElement('div');
+  addRow.className = 'add-row';
+  addRow.append(smallButton('+ Yangi xotira', () => {
+    draft.memories.push({ title: 'Yangi xotira', body: 'Esdalik matnini yozing.', image: '', imageAlt: '' });
+    refreshEditor();
+  }));
+  section.append(addRow);
+};

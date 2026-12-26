@@ -189,3 +189,20 @@ h1 { max-width: 100%; margin: 15px 0 8px; color: #fff9ff; font-family: "Playfair
   .card:hover { transform: none; }
 }
 @media(prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition: none !important; } }
+
+
+.memories { margin-top: 27px; }
+.section-heading { margin-bottom: 13px; text-align: center; }
+.section-kicker { color: #f0bed7; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.section-heading h2 { margin: 4px 0 0; color: #fff8fd; font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.45rem, 4vw, 2rem); }
+.memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.memory-card { min-width: 0; overflow: hidden; border: 1px solid rgba(242,218,247,.16); border-radius: 19px; background: linear-gradient(145deg, rgba(54,40,79,.9), rgba(29,21,46,.9)); box-shadow: 0 15px 34px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.1); transform-style: preserve-3d; transition: transform .24s ease, box-shadow .24s ease; }
+.memory-card:hover { box-shadow: 0 23px 42px rgba(0,0,0,.34), 0 0 24px color-mix(in srgb, var(--accent) 13%, transparent); }
+.memory-media { display: grid; aspect-ratio: 4 / 3; place-items: center; overflow: hidden; color: rgba(255,255,255,.75); background: radial-gradient(circle at 30% 22%, color-mix(in srgb, var(--accent) 65%, #f8d6e7), transparent 38%), linear-gradient(140deg, var(--accent-alt), #302040 74%); font-size: 36px; }
+.memory-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.memory-copy { padding: 13px 14px 15px; }
+.memory-title { margin: 0; color: #fff8fd; font-size: 13px; line-height: 1.4; }
+.memory-text { margin: 6px 0 0; color: #d8c8e0; font-size: 11px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.memory-empty { grid-column: 1/-1; margin: 0; padding: 18px; border: 1px dashed rgba(242,218,247,.19); border-radius: 15px; color: #cdbbd6; font-size: 12px; text-align: center; }
+.memory-image-tools { margin-top: 9px; }
+@media(max-width: 620px) { .memories { margin-top: 24px; } .memory-grid { grid-template-columns: 1fr; gap: 11px; } }

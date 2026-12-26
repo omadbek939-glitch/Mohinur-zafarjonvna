@@ -256,9 +256,10 @@ function refreshEditor() {
   const uploadWrap = document.createElement('label');
   uploadWrap.className = 'field';
   const uploadCaption = document.createElement('span');
-  uploadCaption.textContent = 'Profil rasmi (JPG, PNG yoki WebP)';
+  uploadCaption.textContent = 'Profilga rasm qo‘shish (JPG, PNG yoki WebP)';
   const upload = document.createElement('input');
   upload.type = 'file';
+  upload.name = 'profile-image';
   upload.accept = 'image/jpeg,image/png,image/webp';
   upload.addEventListener('change', () => uploadImage(upload.files?.[0], preview));
   uploadWrap.append(uploadCaption, upload);
